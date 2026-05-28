@@ -1,0 +1,57 @@
+#!/usr/bin/env php
+<?php
+// ============================================================
+// setup.php - Script de instalação (rodar 1 vez via browser ou CLI)
+// ============================================================
+// Acesso via browser: http://localhost/memory_game/setup.php
+// Acesso via CLI:     php setup.php
+// ============================================================
+
+define('SETUP_SECRET', 'setup_memoryquest_2024'); // Altere antes de usar!
+
+$cli = php_sapi_name() === 'cli';
+
+if (!$cli) {
+    $secret = $_GET['secret'] ?? '';
+    if ($secret !== SETUP_SECRET) {
+        http_response_code(403);
+        die('403 Forbidden — Forneça o parâmetro ?secret=' . SETUP_SECRET);
+    }
+    header('Content-Type: text/plain; charset=utf-8');
+}
+
+$host = 'localhost';
+$user = 'root';
+$pass = '';
+
+$conn = new mysqli($host, $user, $pass);
+if ($conn->connect_error) {
+    die("❌ Erro ao conectar: " . $conn->connect_error . "\n");
+}
+
+echo "✅ Conectado ao MySQL\n\n";
+
+$sql = file_get_contents(__DIR__ . '/includes/database.sql');
+$statements = array_filter(array_map('trim', explode(';', $sql)));
+
+$ok = 0; $fail = 0;
+foreach ($statements as $stmt) {
+    if (empty($stmt) || str_starts_with($stmt, '--')) continue;
+    if ($conn->query($stmt)) {
+        echo "✅ OK\n";
+        $ok++;
+    } else {
+        echo "⚠️  AVISO: " . $conn->error . "\n";
+        $fail++;
+    }
+}
+
+echo "\n========================================\n";
+echo "Concluído: $ok OK | $fail avisos\n";
+echo "\nCredenciais do admin padrão:\n";
+echo "  Username: admin\n";
+echo "  Senha:    password\n\n";
+echo "⚠️  IMPORTANTE: Altere a senha do admin após o primeiro login!\n";
+echo "⚠️  Apague ou proteja o arquivo setup.php após a instalação!\n";
+
+$conn->close();
