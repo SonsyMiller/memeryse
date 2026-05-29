@@ -161,10 +161,10 @@ function isLoggedIn(): bool {
     // Calcula quanto tempo passou desde o login
     $tempoInativo = time() - ($_SESSION['login_time'] ?? 0);
     // Se passou do limite, desloga automaticamente
-    if ($tempoInativo > SESSION_TIMEOUT) {
+    /*if ($tempoInativo > SESSION_TIMEOUT) {
         logoutUser();
         return false;
-    }
+    }*/
 
     return true;
 }
