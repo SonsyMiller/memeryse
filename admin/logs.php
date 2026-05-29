@@ -1,7 +1,5 @@
 <?php
-// ============================================================
 // admin/logs.php - Visualização de Logs do Sistema
-// ============================================================
 require_once '../includes/config.php';
 require_once '../includes/functions_user.php';
 require_once '../includes/functions_log.php';
@@ -37,14 +35,14 @@ $fileContent  = $selectedFile ? readLogFile($selectedFile, 200) : '';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Logs — Admin MemoryQuest</title>
+<title>Logs — Admin MemoRyse</title>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-page">
 
 <aside class="sidebar">
-  <div class="sidebar-brand"><span>🃏</span><span>MemoryQuest</span></div>
+  <div class="sidebar-brand"><span>🃏</span><span>MemoRyse</span></div>
   <nav class="sidebar-nav">
     <a href="dashboard.php" class="slink">📊 Dashboard</a>
     <a href="users.php" class="slink">👥 Usuários</a>

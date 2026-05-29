@@ -421,6 +421,32 @@ input:focus, select:focus, textarea:focus {
 @keyframes toastIn  { from{opacity:0;transform:translateX(1rem)} to{opacity:1;transform:translateX(0)} }
 @keyframes toastOut { to{opacity:0;transform:translateX(1rem)} }
 
+/* ---- PRÉ-VISUALIZAÇÃO ---- */
+
+/* Borda dourada nas cartas durante a fase de memorização */
+.memory-card.preview-mode .card-front {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #2a2000, #1e2237);
+    /* Pulso suave para chamar atenção */
+    animation: previewPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes previewPulse {
+    from { box-shadow: 0 0 0px rgba(245, 200, 66, 0); }
+    to   { box-shadow: 0 0 14px rgba(245, 200, 66, 0.35); }
+}
+
+/* Contador regressivo no timer: fica dourado e maior para destaque */
+.preview-countdown {
+    color: var(--gold) !important;
+    animation: countdownBlink 1s ease-in-out infinite alternate;
+}
+
+@keyframes countdownBlink {
+    from { opacity: 1; }
+    to   { opacity: 0.6; }
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 700px) {
   .difficulty-grid { grid-template-columns: 1fr; }

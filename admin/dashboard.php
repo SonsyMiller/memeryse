@@ -1,7 +1,5 @@
 <?php
-// ============================================================
 // admin/dashboard.php - Painel do Administrador
-// ============================================================
 require_once '../includes/config.php';
 require_once '../includes/functions_user.php';
 require_once '../includes/functions_game.php';
@@ -35,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — MemoryQuest</title>
+<title>Admin — MemoRyse</title>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
@@ -45,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <aside class="sidebar">
   <div class="sidebar-brand">
     <span>🃏</span>
-    <span>MemoryQuest</span>
+    <span>MemoRyse</span>
   </div>
   <nav class="sidebar-nav">
     <a href="dashboard.php" class="slink active">📊 Dashboard</a>

@@ -1,7 +1,5 @@
 <?php
-// ============================================================
 // admin/users.php - Gestão de Usuários (área admin)
-// ============================================================
 require_once '../includes/config.php';
 require_once '../includes/functions_user.php';
 require_once '../includes/functions_game.php';
@@ -11,10 +9,8 @@ requireAdmin();
 
 $message = '';
 
-// ============================================================
 // Processamento de ações (formulários POST)
 // Lê qual ação foi enviada e chama a função correspondente.
-// ============================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $userId = (int)($_POST['user_id'] ?? 0);
@@ -57,13 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// ============================================================
 // Paginação — como funciona:
 // - "page" indica qual página está sendo vista (começa em 1)
 // - "limit" é quantos usuários aparecem por página
 // - "offset" é quantos pular para chegar na página certa
 //   Ex: página 3 com limit 15 → offset = (3-1) * 15 = 30
-// ============================================================
 $search = trim($_GET['search'] ?? '');
 $page   = max(1, (int)($_GET['page'] ?? 1)); // Mínimo 1
 $limit  = 15;
@@ -85,14 +79,14 @@ if ($_GET['action'] ?? '' === 'edit' && $editId > 0) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Usuários — Admin MemoryQuest</title>
+<title>Usuários — Admin MemoRyse</title>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-page">
 
 <aside class="sidebar">
-  <div class="sidebar-brand"><span>🃏</span><span>MemoryQuest</span></div>
+  <div class="sidebar-brand"><span>🃏</span><span>MemoRyse</span></div>
   <nav class="sidebar-nav">
     <a href="dashboard.php" class="slink">📊 Dashboard</a>
     <a href="users.php" class="slink active">👥 Usuários</a>
