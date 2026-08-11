@@ -81,7 +81,7 @@ memory_game/
 | Campo    | Valor     |
 |----------|-----------|
 | Username | `admin`   |
-| Senha    | `password`|
+| Senha    | `memorysepass`|
 
 > ⚠️ **Altere a senha do admin imediatamente após o primeiro login!**
 
