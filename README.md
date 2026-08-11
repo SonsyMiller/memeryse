@@ -4,7 +4,7 @@ Sistema completo de jogo da memória com autenticação, ranking e painel admini
 
 ---
 
-## 📁 Estrutura de Arquivos
+## Estrutura de Arquivos
 
 ```
 memory_game/
@@ -42,7 +42,7 @@ memory_game/
 
 ---
 
-## ⚡ Instalação
+## Instalação
 
 ### Requisitos
 - PHP 8.1+
@@ -76,14 +76,14 @@ memory_game/
 
 ---
 
-## 👤 Credenciais Padrão
+## Credenciais Padrão
 
 | Campo    | Valor     |
 |----------|-----------|
 | Username | `admin`   |
 | Senha    | `memorysepass`|
 
-> ⚠️ **Altere a senha do admin imediatamente após o primeiro login!**
+> **Altere a senha do admin imediatamente após o primeiro login!**
 
 ---
 
@@ -133,7 +133,7 @@ memory_game/
 
 ---
 
-## 🎮 Dificuldades
+## Dificuldades
 
 | Modo   | Pares padrão | Configurável via Admin |
 |--------|-------------|----------------------|
@@ -143,7 +143,7 @@ memory_game/
 
 ---
 
-## 🛡️ Segurança
+## Segurança
 
 - Senhas com `password_hash()` (bcrypt, custo 12)
 - Prepared statements em todas as queries
@@ -154,7 +154,7 @@ memory_game/
 
 ---
 
-## 📊 Painel Admin
+## Painel Admin
 
 Acessível em `/admin/dashboard.php` por usuários com `role = 'admin'`.
 
